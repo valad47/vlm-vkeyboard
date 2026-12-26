@@ -73,7 +73,7 @@ int vlm_get_devices(lua_State *L) {
     return 1;
 }
 
-void destructor(void *ptr) {
+void destructor(lua_State *L, void *ptr) {
     close(((vkeyboard*)ptr)->fd);
 }
 
